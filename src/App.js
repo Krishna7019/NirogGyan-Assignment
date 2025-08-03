@@ -1,24 +1,28 @@
-import logo from './logo.svg';
-import './App.css';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { DoctorProvider } from './context/DoctorContext';
+import { AppointmentProvider } from './context/AppointmentContext';
+import Home from './pages/Home';
+import DoctorDetails from './pages/DoctorDetails';
+import BookingConfirmation from './pages/BookingConfirmation';
+import Navbar from './components/Navbar';
+import './styles/App.css';
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <DoctorProvider>
+      <AppointmentProvider>
+        <Router>
+          <Navbar />
+          <div className="app-container">
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/doctors/:id" element={<DoctorDetails />} />
+              <Route path="/booking-confirmation" element={<BookingConfirmation />} />
+            </Routes>
+          </div>
+        </Router>
+      </AppointmentProvider>
+    </DoctorProvider>
   );
 }
 

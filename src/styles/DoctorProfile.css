@@ -1,0 +1,157 @@
+.doctor-details-container {
+  background-color: white;
+  border-radius: 8px;
+  padding: 30px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.doctor-header {
+  display: flex;
+  margin-bottom: 30px;
+  gap: 30px;
+}
+
+.doctor-profile-image {
+  width: 250px;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.doctor-info h1 {
+  color: var(--dark-color);
+  margin-bottom: 10px;
+}
+
+.doctor-info h3 {
+  color: var(--primary-color);
+  margin-bottom: 15px;
+}
+
+.doctor-meta {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 15px;
+  color: var(--gray-color);
+  font-size: 14px;
+}
+
+.doctor-bio {
+  color: #555;
+  line-height: 1.7;
+}
+
+.availability-section {
+  margin-bottom: 30px;
+}
+
+.availability-section h2 {
+  margin-bottom: 15px;
+  color: var(--dark-color);
+}
+
+.availability-slots {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 15px;
+}
+
+.slot {
+  background-color: var(--light-color);
+  padding: 15px;
+  border-radius: 6px;
+  text-align: center;
+}
+
+.slot h4 {
+  color: var(--dark-color);
+  margin-bottom: 5px;
+}
+
+.slot p {
+  color: var(--gray-color);
+  font-size: 14px;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 15px;
+  margin-top: 30px;
+}
+
+.book-appointment-btn, .back-btn {
+  padding: 12px 25px;
+  border: none;
+  border-radius: 4px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.book-appointment-btn {
+  background-color: var(--primary-color);
+  color: white;
+}
+
+.book-appointment-btn:hover:not(:disabled) {
+  background-color: var(--secondary-color);
+}
+
+.book-appointment-btn:disabled {
+  background-color: var(--gray-color);
+  cursor: not-allowed;
+}
+
+.back-btn {
+  background-color: white;
+  color: var(--primary-color);
+  border: 1px solid var(--primary-color);
+}
+
+.back-btn:hover {
+  background-color: var(--light-color);
+}
+
+.doctor-not-found {
+  text-align: center;
+  padding: 50px;
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.doctor-not-found h2 {
+  margin-bottom: 20px;
+  color: var(--danger-color);
+}
+
+.doctor-not-found button {
+  padding: 10px 20px;
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .doctor-header {
+    flex-direction: column;
+  }
+  
+  .doctor-profile-image {
+    width: 100%;
+    height: auto;
+    max-height: 300px;
+  }
+  
+  .availability-slots {
+    grid-template-columns: 1fr 1fr;
+  }
+  
+  .action-buttons {
+    flex-direction: column;
+  }
+}
